@@ -154,9 +154,6 @@ struct PackageDetailView: View {
 
                     // 追加ファイル・フォルダ
                     GroupBox("追加ファイル・フォルダ") {
-                        let destinationRoot = URL(fileURLWithPath: store.settings.outputDirectory)
-                            .appendingPathComponent(package.folder)
-                            .appendingPathComponent(package.name)
                         VStack(alignment: .leading, spacing: 6) {
                             ForEach(package.additionalPaths, id: \.self) { path in
                                 HStack(spacing: 6) {
@@ -170,7 +167,8 @@ struct PackageDetailView: View {
                                     Text(URL(fileURLWithPath: path).lastPathComponent)
                                         .font(.callout)
                                     Spacer()
-                                    Text(destinationRoot.appendingPathComponent(URL(fileURLWithPath: path).lastPathComponent).path)
+                                    // #5 以降、保存パスがそのまま整理先の実体パス
+                                    Text(path)
                                         .font(.caption2)
                                         .foregroundStyle(.tertiary)
                                         .lineLimit(1)

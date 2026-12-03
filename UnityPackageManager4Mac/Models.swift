@@ -12,7 +12,7 @@ struct UnityPackage: Identifiable, Codable, Equatable {
     var notes: String
     var addedAt: Date = Date()
     var fileSize: Int64?
-    var additionalPaths: [String] = []  // 一緒にコピーする追加ファイル・フォルダ（ソースパス）
+    var additionalPaths: [String] = []  // 一緒にコピーする追加ファイル・フォルダ（整理先パスで統一。ソースパスは保存しない）
     var pageTitle: String? = nil
     var thumbnailURL: String? = nil  // サムネイルURL（表示時にAsyncImageで取得）
 
